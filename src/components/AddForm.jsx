@@ -5,20 +5,27 @@ import { addTodo } from "../features/todo/todoSlice";
 export default function Addform() {
   const [task, setTask] = useState("");
   const dispatch = useDispatch();
+
   const submitHandler = (evt) => {
     evt.preventDefault();
     console.log(task);
     dispatch(addTodo(task));
+    setTask("");
   };
+  let inputHandler = (event) => {
+    event.preventDefault();
+ setTask(event.target.value);
+  }
   return (
     <>
       <form action="" onSubmit={submitHandler}>
         <input
           type="text"
+          value={task}
           placeholder="Add Todo"
-          onChange={(e) => setTask(e.target.value)}
+          onChange={inputHandler}
         />
-        <button type="">Add task</button>
+        <button type="">Add task</button> 
       </form>
     </>
   );
